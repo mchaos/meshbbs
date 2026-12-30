@@ -1,0 +1,63 @@
+# MeshBBS configuration.
+# The live file is /opt/meshbbs/config/config.yaml. Upgrades never overwrite it.
+# After editing:  sudo systemctl restart meshbbs
+# Anything you leave out uses the default shown here.
+
+bbs:
+  name: "MeshBBS"                 # Shown in MENU, INFO and STATUS (max 30 bytes)
+  description: "Off-grid info and community board."   # Shown in INFO
+  channel_word: "!htux"           # Calls the BBS on channels it listens to, like !htux MENU.
+                                  # Listening is off until you use ADMIN CHANNEL
+
+radio:
+  port: auto                      # "auto", or a path such as /dev/serial/by-id/usb-...
+  connect_timeout_seconds: 60     # Give up on one connection attempt after this long
+  reconnect_min_seconds: 5        # First retry delay; doubles on each failure
+  reconnect_max_seconds: 60       # Longest retry delay
+  load_node_list: true            # false = faster connect, but STATUS counts only this node
+
+# Limits that protect the mesh. Loosen these with care.
+traffic:
+  max_packet_bytes: 200           # Bytes per packet (50-230). 200 leaves room for encryption
+  packets_per_reply: 3            # Then the user must send MORE
+  packet_delay_seconds: 3         # Pause between any two packets the BBS sends
+  ack_timeout_seconds: 45         # How long to wait for a delivery confirmation
+  reply_expiry_seconds: 300       # Drop a reply that could not be sent within this time
+  max_queued_replies: 30
+  commands_per_minute: 8          # Per user
+  max_request_age_seconds: 600    # Ignore requests the radio held for longer than this
+
+users:
+  max_accounts: 500
+  require_encryption: true        # Only trust messages encrypted with the sender's own key.
+                                  # false lets anyone who fakes a node ID use its account
+
+weather:                          # From the US National Weather Service
+  location: ""                    # A first area: "07462" or "41.185,-74.533", in quotes. Once
+                                  # you use ADMIN LOCATION from a radio, this is ignored
+  current_minutes: 15             # How often to fetch each kind of information
+  forecast_minutes: 60
+  alert_minutes: 5
+  announce_channel: 0             # Channel for alerts; 0 is the main one. Once you use ADMIN
+                                  # CHANNEL from a radio, this is ignored
+  max_announcements_per_hour: 6   # Extreme alerts are always sent
+
+parks:                            # The parks themselves are listed in parks.yaml
+  check_hours: 3                  # How often to check each park page and feed
+  note_days: 30                   # How long a note added with ADMIN PARKNOTE stays up
+
+internet:
+  contact: ""                     # Optional email or website, sent to the Weather Service so
+                                  # it can reach you if your BBS causes trouble
+
+database:
+  path: data/meshbbs.db           # Relative to the install directory, or absolute
+
+sessions:
+  timeout_seconds: 900            # How long MORE, and choosing from a list by number, stay available
+
+logging:
+  level: INFO                     # DEBUG, INFO, WARNING or ERROR
+  directory: logs                 # Relative to the install directory, or absolute
+  max_file_kb: 1024
+  backup_files: 3

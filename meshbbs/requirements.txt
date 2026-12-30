@@ -1,0 +1,9 @@
+# Exact versions this release was tested with. install.sh installs meshtastic itself
+# separately with --no-deps, because its Bluetooth dependency (bleak) isn't needed for USB.
+protobuf==7.37.1
+Pypubsub==4.0.7
+pyserial==3.5
+PyYAML==6.0.5
+requests==2.34.2
+tabulate==0.9.0
+packaging==26.4

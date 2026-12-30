@@ -1,0 +1,26 @@
+[Unit]
+Description=MeshBBS - bulletin board for Meshtastic
+# Deliberately does not wait for the network: the BBS must start without Wi-Fi.
+After=local-fs.target
+StartLimitIntervalSec=0
+
+[Service]
+User=meshbbs
+Group=meshbbs
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/meshbbs
+ExecStart=/opt/meshbbs/venv/bin/python /opt/meshbbs/main.py
+Restart=on-failure
+RestartSec=10
+# Exit code 2 is a configuration problem. Restarting would not fix it.
+RestartPreventExitStatus=2
+TimeoutStopSec=20
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/meshbbs/logs /opt/meshbbs/data
+
+[Install]
+WantedBy=multi-user.target

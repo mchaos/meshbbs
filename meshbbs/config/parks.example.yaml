@@ -1,0 +1,60 @@
+# The parks MeshBBS knows about. The live file is /opt/meshbbs/config/parks.yaml, which
+# upgrades never overwrite. After editing:  sudo systemctl restart meshbbs
+#
+# Users see parks numbered in this order. For each park:
+#   name      Full name (required, and different for every park)
+#   short     Name used in lists
+#   state     Two letters
+#   phone     Shown so people can check with the park
+#   page      Optional. The park's page on https://parks.ny.gov; its notices are read from it.
+#             No other website's pages can be read
+#   keywords  A feed item belongs to this park when its title, tags or opening lines contain
+#             one of these. Be specific: "High Point" alone also matches other hills
+#
+# New Jersey's park website blocks programs, so those parks have no page. Post what you know
+# with:  ADMIN PARKNOTE <number> <text>
+
+parks:
+  - name: Wawayanda State Park
+    short: Wawayanda
+    state: NJ
+    phone: 973-853-4462
+    keywords: [Wawayanda]
+  - name: High Point State Park
+    short: High Point
+    state: NJ
+    phone: 973-875-4800
+    keywords: [High Point State Park]
+  - name: Stokes State Forest
+    short: Stokes
+    state: NJ
+    phone: 973-948-3820
+    keywords: [Stokes State Forest]
+  - name: Abram S. Hewitt State Forest
+    short: Hewitt
+    state: NJ
+    phone: 973-853-4462
+    keywords: [Hewitt State Forest, Bearfort Ridge]
+  - name: Sterling Forest State Park
+    short: Sterling Forest
+    state: NY
+    phone: 845-351-5907
+    page: https://parks.ny.gov/visit/state-parks/sterling-forest-state-park
+    keywords: [Sterling Forest]
+  - name: Harriman State Park
+    short: Harriman
+    state: NY
+    phone: 845-947-2444
+    page: https://parks.ny.gov/visit/state-parks/harriman-state-park
+    keywords: [Harriman]
+  - name: Bear Mountain State Park
+    short: Bear Mountain
+    state: NY
+    phone: 845-786-2701
+    page: https://parks.ny.gov/visit/state-parks/bear-mountain-state-park
+    keywords: [Bear Mountain]
+
+# RSS feeds. Items that match no park are listed under "0 Regional".
+feeds:
+  - name: NY-NJ Trail Conference
+    url: https://www.nynjtc.org/category/trail-alerts/feed/
